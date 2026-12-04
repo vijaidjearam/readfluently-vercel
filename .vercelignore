@@ -1,0 +1,10 @@
+server.py
+requirements.txt
+Dockerfile
+.dockerignore
+models/
+__pycache__/
+*.pyc
+start.bat
+start.sh
+*.md
