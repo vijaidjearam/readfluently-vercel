@@ -1080,6 +1080,7 @@ class ReadFluentlyApp {
 
         this.updateProfileHeader();
         this.renderProfilesManager();
+        this.renderProgressDashboard();
         window.audioManager.playSuccessDing();
         alert(isFr ? `Profil pour ${newProfile.name} créé avec succès !` : `Profile for ${newProfile.name} created! It is saved in your text profile system.`);
     }
@@ -1091,6 +1092,7 @@ class ReadFluentlyApp {
             const result = await window.storageManager.importFromTextFile(file);
             this.updateProfileHeader();
             this.renderProfilesManager();
+            this.renderProgressDashboard();
             window.audioManager.playSuccessDing();
             alert(isFr ? `🎉 Profil importé avec succès depuis le fichier texte !` : `🎉 Successfully imported text file profile!`);
         } catch (err) {
