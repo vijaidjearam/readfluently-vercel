@@ -97,9 +97,26 @@ Then open **`http://localhost:8080`** in Chrome or Edge (the WebSocket server ru
 
 Because `server.py` runs a persistent **WebSocket** server with in-memory **Vosk** models, it uses a split deployment:
 - **Backend (Render — Free Web Service):** Uses `Dockerfile` to install `requirements.txt`, download the Vosk EN/FR models, and run `server.py` on `$PORT`.
-- **Frontend (Vercel — Free Static Site):** Uses `vercel.json` to serve `index.html`, `css/`, `js/`, and `data/`.
+- **Frontend (Vercel — Free Static Site):** Uses `vercel.json` (`@vercel/static`) and `.vercelignore` to serve only `index.html`, `css/`, `js/`, and `data/`.
 
-1. Push this repository to GitHub.
-2. Create a **Render Free Web Service** (Docker) from the repo and copy its URL (e.g. `https://readfluently-ws.onrender.com`).
-3. Update `WS_URL` in `js/speech.js` with `wss://<your-render-url>`, commit, and push.
-4. Import the repository into **Vercel** (Framework Preset: **Other**) and deploy.
+### Step-by-Step Deployment
+1. **Push to GitHub:**
+   ```bash
+   git add .
+   git commit -m "Prepare for Render and Vercel deployment"
+   git push
+   ```
+2. **Deploy Backend on Render:**
+   - Go to [Render](https://render.com) → **New +** → **Web Service** → connect your GitHub repo.
+   - Set **Language / Runtime** to **Docker** and **Instance Type** to **Free**.
+   - Click **Create Web Service** and copy your live URL (e.g. `https://readfluently-ws.onrender.com`).
+3. **Connect Frontend to Backend:**
+   - In `js/speech.js`, replace `wss://YOUR-BACKEND-URL.onrender.com` with `wss://<your-render-url>`.
+   - Commit and push the change to GitHub.
+4. **Deploy Frontend on Vercel:**
+   - Go to [Vercel](https://vercel.com) → **Add New...** → **Project** → import your GitHub repo.
+   - `vercel.json` and `.vercelignore` automatically configure a static build (bypassing Vercel's Python builder).
+   - Click **Deploy**.
+5. **Test Live:**
+   - Open your `https://...vercel.app` URL in Chrome/Edge and allow microphone access.
+   - *Note:* Render's free tier sleeps after 15 minutes of inactivity, so the first connection after a pause may take ~30–50 seconds to wake up.
